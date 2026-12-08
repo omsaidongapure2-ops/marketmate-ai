@@ -86,6 +86,14 @@ When no key is configured, the app uses labelled, useful demo content. If Gemini
 
 For deployments, set a private random `FLASK_SECRET_KEY`, disable `FLASK_DEBUG`, enable `COOKIE_SECURE=true` behind HTTPS, and use a production WSGI server. The development server is intended for local use only.
 
+## Deploy on Render
+
+The repository includes a Render Blueprint in `render.yaml`. In Render, choose **New → Blueprint**, connect `omsaidongapure2-ops/marketmate-ai`, and deploy. The Blueprint uses Gunicorn, HTTPS-only session cookies, a generated secret key, and a 1 GB persistent disk for SQLite at `/var/data/marketmate.db`.
+
+This durable configuration uses Render's Starter web service ($7/month) and persistent disk ($0.25/month for 1 GB, based on current pricing; confirm pricing in Render before creating the service). The service can use AI demo mode without extra configuration. To enable Gemini, add `GEMINI_API_KEY` as a secret environment variable in the Render dashboard.
+
+After deployment, verify `https://<your-service>.onrender.com/api/health` returns `{"status":"ok"}` and open the service URL to use the app. Do not commit credentials or database files.
+
 ## Using the application
 
 1. Register with a name, email and password (at least 8 characters).
