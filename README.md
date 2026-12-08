@@ -2,6 +2,8 @@
 
 **A smart, approachable marketing assistant for small businesses.** MarketMate helps independent shops, cafés, restaurants, makers and home-based businesses find their voice, plan campaigns and get to know their customers—without an agency-sized budget.
 
+**Live demo:** [market-ai-bay-sigma.vercel.app](https://market-ai-bay-sigma.vercel.app/)
+
 > **AI demo mode:** The application works without an AI API key. In that case it clearly identifies generated content and campaign suggestions as demo responses. Analytics are simulated demonstration data and are not connected to social platforms.
 
 ## What you can do
