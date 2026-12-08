@@ -37,6 +37,8 @@ MarketMate-AI/
 │   ├── .env.example
 │   └── routes/
 │       └── api.py
+├── api/
+│   └── index.py
 ├── frontend/
 │   ├── index.html
 │   └── src/
@@ -44,6 +46,8 @@ MarketMate-AI/
 │       └── styles.css
 ├── tests/
 │   └── test_api.py
+├── requirements.txt
+├── vercel.json
 ├── ecommerce_website/
 │   ├── index.html
 │   ├── script.js
@@ -84,15 +88,15 @@ py -m backend.app
 
 When no key is configured, the app uses labelled, useful demo content. If Gemini is configured but unavailable or returns an invalid response, the app reports the error rather than silently presenting a demo response as live AI output.
 
-For deployments, set a private random `FLASK_SECRET_KEY`, disable `FLASK_DEBUG`, enable `COOKIE_SECURE=true` behind HTTPS, and use a production WSGI server. The development server is intended for local use only.
+For production, set a private random `FLASK_SECRET_KEY`, disable `FLASK_DEBUG`, and enable `COOKIE_SECURE=true` behind HTTPS.
 
-## Deploy on Render
+## Deploy on Vercel
 
-The repository includes a Render Blueprint in `render.yaml`. In Render, choose **New → Blueprint**, connect `omsaidongapure2-ops/marketmate-ai`, and deploy. The Blueprint uses Gunicorn, HTTPS-only session cookies, a generated secret key, and a 1 GB persistent disk for SQLite at `/var/data/marketmate.db`.
+Import the GitHub repository into Vercel and deploy it. The repository includes the Python function entry point (`api/index.py`), Vercel configuration (`vercel.json`), and root dependency file. In Vercel project settings, add `FLASK_SECRET_KEY` as a long, random secret. Optionally add `GEMINI_API_KEY` and `GEMINI_MODEL` to enable Gemini; without a key the app uses labelled demo responses.
 
-This durable configuration uses Render's Starter web service ($7/month) and persistent disk ($0.25/month for 1 GB, based on current pricing; confirm pricing in Render before creating the service). The service can use AI demo mode without extra configuration. To enable Gemini, add `GEMINI_API_KEY` as a secret environment variable in the Render dashboard.
+This Vercel configuration is for a public preview, not durable user data storage. SQLite is placed under `/tmp`, which is temporary in serverless functions; accounts and saved data may disappear between invocations and may not be shared between function instances. Do not use it for real customer accounts or important data. A persistent hosted database is required for production use.
 
-After deployment, verify `https://<your-service>.onrender.com/api/health` returns `{"status":"ok"}` and open the service URL to use the app. Do not commit credentials or database files.
+After deployment, check `https://<your-project>.vercel.app/api/health` returns `{"status":"ok"}` and open the project URL. Vercel may prompt you to sign in or connect GitHub; complete authentication and any account prompts yourself.
 
 ## Using the application
 
