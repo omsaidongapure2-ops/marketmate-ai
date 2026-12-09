@@ -72,7 +72,7 @@ Copy-Item backend\.env.example .env
 py -m backend.app
 ```
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000), choose **Get started free**, and create an account. Python creates the SQLite database at `backend\marketmate.db` on the first run; the database file is excluded from Git.
+Open http://127.0.0.1:5000/, choose **Get started free**, and create an account. Python creates the SQLite database at `backend\marketmate.db` on the first run; the database file is excluded from Git.
 
 If PowerShell prevents virtual-environment activation, run the interpreter and pip directly instead:
 
